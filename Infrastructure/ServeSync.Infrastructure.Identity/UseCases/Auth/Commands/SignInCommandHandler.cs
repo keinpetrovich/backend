@@ -1,6 +1,9 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
+using ServeSync.Application.Common.Dtos;
 using ServeSync.Application.SeedWorks.Cqrs;
+using ServeSync.Application.SeedWorks.Data;
 using ServeSync.Application.Services.Interfaces;
 using ServeSync.Infrastructure.Identity.Commons.Constants;
 using ServeSync.Infrastructure.Identity.Models.UserAggregate;
@@ -12,18 +15,24 @@ namespace ServeSync.Infrastructure.Identity.UseCases.Auth.Commands;
 
 public class SignInCommandHandler : ICommandHandler<SignInCommand, AuthCredentialDto>
 {
+    private readonly JwtSetting _jwtSetting;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly ITokenProvider _tokenProvider;
     private readonly IUserRepository _userRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
     public SignInCommandHandler(
+        IOptions<JwtSetting> jwtOptions,
         SignInManager<ApplicationUser> signInManager,
         ITokenProvider tokenProvider,
-        IUserRepository userRepository)
+        IUserRepository userRepository,
+        IUnitOfWork unitOfWork)
     {
+        _jwtSetting = jwtOptions.Value;
         _signInManager = signInManager;
         _tokenProvider = tokenProvider;
         _userRepository = userRepository;
+        _unitOfWork = unitOfWork;
     }
     
     public async Task<AuthCredentialDto> Handle(SignInCommand request, CancellationToken cancellationToken)
@@ -37,11 +46,19 @@ public class SignInCommandHandler : ICommandHandler<SignInCommand, AuthCredentia
         var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, true);
         if (result.Succeeded)
         {
-            return new AuthCredentialDto()
+            var accessToken = _tokenProvider.GenerateAccessToken(GetUserAuthenticateClaimsAsync(user));
+            var credential = new AuthCredentialDto()
             {
-                AccessToken = _tokenProvider.GenerateAccessToken(GetUserAuthenticateClaimsAsync(user)),
-                RefreshToken = string.Empty
+                AccessToken = accessToken.Value,
+                RefreshToken = _tokenProvider.GenerateRefreshToken()
             };
+            
+            user.AddRefreshToken(accessToken.Id, credential.RefreshToken, DateTime.Now.AddDays(_jwtSetting.RefreshTokenExpiresInDay));
+            
+            _userRepository.Update(user);
+            await _unitOfWork.CommitAsync();
+
+            return credential;
         }
 
         if (result.IsLockedOut)
