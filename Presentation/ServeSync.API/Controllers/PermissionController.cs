@@ -1,7 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using ServeSync.API.Authorization;
 using ServeSync.API.Dtos.Permissions;
 using ServeSync.Application.Common.Dtos;
+using ServeSync.Infrastructure.Identity.Commons.Constants;
 using ServeSync.Infrastructure.Identity.UseCases.Permissions.Dtos;
 using ServeSync.Infrastructure.Identity.UseCases.Permissions.Queries;
 
@@ -19,6 +21,7 @@ public class PermissionController : ControllerBase
     }
 
     [HttpGet]
+    [HasPermission(Permissions.PermissionManagement.View)]
     [ProducesResponseType(typeof(IEnumerable<PermissionDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPagedRoleAsync([FromQuery] PermissionFilterRequestDto dto)
     {
