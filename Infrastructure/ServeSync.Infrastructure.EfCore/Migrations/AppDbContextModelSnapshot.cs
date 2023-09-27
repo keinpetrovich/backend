@@ -224,7 +224,6 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<string>("IdentityId")
-                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<string>("ImageUrl")
