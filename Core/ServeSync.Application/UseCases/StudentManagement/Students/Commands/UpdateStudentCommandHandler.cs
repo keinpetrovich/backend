@@ -2,6 +2,7 @@
 using ServeSync.Application.SeedWorks.Cqrs;
 using ServeSync.Application.SeedWorks.Data;
 using ServeSync.Application.SeedWorks.Sessions;
+using ServeSync.Domain.SeedWorks.Exceptions.Resources;
 using ServeSync.Domain.StudentManagement.StudentAggregate;
 using ServeSync.Domain.StudentManagement.StudentAggregate.DomainServices;
 using ServeSync.Domain.StudentManagement.StudentAggregate.Exceptions;
@@ -13,20 +14,17 @@ public class UpdateStudentCommandHandler : ICommandHandler<UpdateStudentCommand>
     private readonly IStudentDomainService _studentDomainService;
     private readonly IStudentRepository _studentRepository;
     private readonly IUnitOfWork _unitOfWork;
-    private readonly ICurrentUser _currentUser;
     private readonly ILogger<UpdateStudentCommandHandler> _logger;
     
     public UpdateStudentCommandHandler(
         IStudentDomainService studentDomainService, 
         IStudentRepository studentRepository,
         IUnitOfWork unitOfWork,
-        ICurrentUser currentUser,
         ILogger<UpdateStudentCommandHandler> logger)
     {
         _studentDomainService = studentDomainService;
         _studentRepository = studentRepository;
         _unitOfWork = unitOfWork;
-        _currentUser = currentUser;
         _logger = logger;
     }
     
@@ -49,15 +47,12 @@ public class UpdateStudentCommandHandler : ICommandHandler<UpdateStudentCommand>
             request.Phone, 
             request.HomeTown, 
             request.Address);
-
-        if (await _currentUser.IsAdminAsync())
-        {
-            await _studentDomainService.UpdateEducationInfoAsync(
-                student, 
-                request.Code, 
-                request.HomeRoomId, 
-                request.EducationProgramId);
-        }
+        
+        await _studentDomainService.UpdateEducationInfoAsync(
+            student, 
+            request.Code, 
+            request.HomeRoomId, 
+            request.EducationProgramId);
         
         await _unitOfWork.CommitAsync();
         _logger.LogInformation("Updated student information with id '{StudentId}'", student.Id);
