@@ -121,6 +121,315 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("EndAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Introduction")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("StartAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityId");
+
+                    b.ToTable("Event");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventAttendanceInfo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("EndAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("StartAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("EventAttendanceInfo");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("IsNeedApprove")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<double>("Score")
+                        .HasColumnType("double");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("EventRole");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationInEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("OrganizationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("OrganizationInEvent");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationRepInEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("OrganizationInEventId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("OrganizationRepId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationInEventId");
+
+                    b.HasIndex("OrganizationRepId");
+
+                    b.ToTable("OrganizationRepInEvent");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventActivity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("EventCategoryId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<double>("MaxScore")
+                        .HasColumnType("double");
+
+                    b.Property<double>("MinScore")
+                        .HasColumnType("double");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventCategoryId");
+
+                    b.ToTable("EventActivity");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventCategory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EventCategory");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.Entities.EventCollaborationRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("EndAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Introduction")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("StartAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActivityId");
+
+                    b.ToTable("EventCollaborationRequest");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EventOrganization");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganizationContact", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Address")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("Birth")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<Guid>("EventOrganizationId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool?>("Gender")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("IdentityId")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Position")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventOrganizationId");
+
+                    b.ToTable("EventOrganizationContact");
+                });
+
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.EducationProgramAggregate.Entities.EducationProgram", b =>
                 {
                     b.Property<Guid>("Id")
@@ -469,6 +778,244 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventActivity", "Activity")
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("ServeSync.Domain.EventManagement.SharedKernel.ValueObjects.EventAddress", "Address", b1 =>
+                        {
+                            b1.Property<Guid>("EventId")
+                                .HasColumnType("char(36)");
+
+                            b1.Property<string>("FullAddress")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<double>("Latitude")
+                                .HasColumnType("double");
+
+                            b1.Property<double>("Longitude")
+                                .HasColumnType("double");
+
+                            b1.HasKey("EventId");
+
+                            b1.ToTable("Event");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EventId");
+                        });
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("Address")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventAttendanceInfo", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", "Event")
+                        .WithMany("AttendanceInfos")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", "Event")
+                        .WithMany("Roles")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationInEvent", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", "Event")
+                        .WithMany("Organizations")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Organization");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationRepInEvent", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationInEvent", "OrganizationInEvent")
+                        .WithMany("Representatives")
+                        .HasForeignKey("OrganizationInEventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganizationContact", "OrganizationRep")
+                        .WithMany()
+                        .HasForeignKey("OrganizationRepId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("OrganizationInEvent");
+
+                    b.Navigation("OrganizationRep");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventActivity", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventCategory", "EventCategory")
+                        .WithMany("Activities")
+                        .HasForeignKey("EventCategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EventCategory");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.Entities.EventCollaborationRequest", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventActivity", "Activity")
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsOne("ServeSync.Domain.EventManagement.SharedKernel.ValueObjects.EventAddress", "Address", b1 =>
+                        {
+                            b1.Property<Guid>("EventCollaborationRequestId")
+                                .HasColumnType("char(36)");
+
+                            b1.Property<string>("FullAddress")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<double>("Latitude")
+                                .HasColumnType("double");
+
+                            b1.Property<double>("Longitude")
+                                .HasColumnType("double");
+
+                            b1.HasKey("EventCollaborationRequestId");
+
+                            b1.ToTable("EventCollaborationRequest");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EventCollaborationRequestId");
+                        });
+
+                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.ValueObjects.EventOrganizationContactInfo", "OrganizationContact", b1 =>
+                        {
+                            b1.Property<Guid>("EventCollaborationRequestId")
+                                .HasColumnType("char(36)");
+
+                            b1.Property<string>("Address")
+                                .HasColumnType("longtext");
+
+                            b1.Property<DateTime?>("Birth")
+                                .HasColumnType("datetime(6)");
+
+                            b1.Property<string>("Email")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<bool?>("Gender")
+                                .HasColumnType("tinyint(1)");
+
+                            b1.Property<string>("ImageUrl")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Name")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("PhoneNumber")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Position")
+                                .HasColumnType("longtext");
+
+                            b1.HasKey("EventCollaborationRequestId");
+
+                            b1.ToTable("EventCollaborationRequest");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EventCollaborationRequestId");
+                        });
+
+                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.ValueObjects.EventOrganizationInfo", "Organization", b1 =>
+                        {
+                            b1.Property<Guid>("EventCollaborationRequestId")
+                                .HasColumnType("char(36)");
+
+                            b1.Property<string>("Address")
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Description")
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Email")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("ImageUrl")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Name")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("PhoneNumber")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.HasKey("EventCollaborationRequestId");
+
+                            b1.ToTable("EventCollaborationRequest");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EventCollaborationRequestId");
+                        });
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("Address")
+                        .IsRequired();
+
+                    b.Navigation("Organization")
+                        .IsRequired();
+
+                    b.Navigation("OrganizationContact")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganizationContact", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", "EventOrganization")
+                        .WithMany("Contacts")
+                        .HasForeignKey("EventOrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EventOrganization");
+                });
+
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.HomeRoomAggregate.Entities.HomeRoom", b =>
                 {
                     b.HasOne("ServeSync.Domain.StudentManagement.FacultyAggregate.Entities.Faculty", "Faculty")
@@ -523,6 +1070,30 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", b =>
+                {
+                    b.Navigation("AttendanceInfos");
+
+                    b.Navigation("Organizations");
+
+                    b.Navigation("Roles");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationInEvent", b =>
+                {
+                    b.Navigation("Representatives");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventCategory", b =>
+                {
+                    b.Navigation("Activities");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", b =>
+                {
+                    b.Navigation("Contacts");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.RoleAggregate.Entities.ApplicationRole", b =>
