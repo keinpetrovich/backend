@@ -209,6 +209,28 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.ToTable("EventAttendanceInfo", (string)null);
                 });
 
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRegistrationInfo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("EndAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("StartAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("EventRegistrationInfo");
+                });
+
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -533,6 +555,12 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsRequired()
                         .HasColumnType("varchar(255)");
 
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime(6)");
 
@@ -563,6 +591,12 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -580,6 +614,48 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("HomeRoomId");
 
                     b.ToTable("Student", (string)null);
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.StudentEventRegister", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<Guid>("EventRoleId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LastModifiedBy")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("RejectReason")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventRoleId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentEventRegister");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.PermissionAggregate.Entities.ApplicationPermission", b =>
@@ -856,6 +932,17 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Navigation("Event");
                 });
 
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRegistrationInfo", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", "Event")
+                        .WithMany("RegistrationInfos")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", b =>
                 {
                     b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", "Event")
@@ -1076,6 +1163,25 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Navigation("HomeRoom");
                 });
 
+            modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.StudentEventRegister", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", "EventRole")
+                        .WithMany()
+                        .HasForeignKey("EventRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.Student", "Student")
+                        .WithMany("EventRegisters")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EventRole");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.RoleAggregate.Entities.RolePermission", b =>
                 {
                     b.HasOne("ServeSync.Infrastructure.Identity.Models.PermissionAggregate.Entities.ApplicationPermission", null)
@@ -1108,6 +1214,8 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.Navigation("Organizations");
 
+                    b.Navigation("RegistrationInfos");
+
                     b.Navigation("Roles");
                 });
 
@@ -1124,6 +1232,11 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", b =>
                 {
                     b.Navigation("Contacts");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.Student", b =>
+                {
+                    b.Navigation("EventRegisters");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.RoleAggregate.Entities.ApplicationRole", b =>
