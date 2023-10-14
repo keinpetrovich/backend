@@ -4,29 +4,21 @@ namespace ServeSync.Domain.SeedWorks.Models;
 
 public abstract class AuditableEntity<TKey> : Entity<TKey>, IAuditableEntity<TKey> where TKey : IEquatable<TKey>
 {
-    public DateTimeOffset Created { get; private set; }
-    public string? CreatedBy { get; private set; }
-    public DateTimeOffset LastModified { get; private set; }
-    public string? LastModifiedBy { get; private set; }
-    public bool IsDeleted { get; private set; }
-    public string? DeletedBy { get; private set; }
+    public DateTime Created { get; protected set; }
+    public string? CreatedBy { get; protected set; }
+    public DateTime? LastModified { get; protected set; }
+    public string? LastModifiedBy { get; protected set; }
     
     public void Create(string createdBy)
     {
-        Created = DateTimeOffset.UtcNow;
+        Created = DateTime.UtcNow;
         CreatedBy = createdBy;
     }
     
     public void Update(string lastModifiedBy)
     {
-        LastModified = DateTimeOffset.UtcNow;
+        LastModified = DateTime.UtcNow;
         LastModifiedBy = lastModifiedBy;
-    }
-    
-    public void Delete(string deletedBy)
-    {
-        IsDeleted = true;
-        DeletedBy = deletedBy;
     }
 }
 
