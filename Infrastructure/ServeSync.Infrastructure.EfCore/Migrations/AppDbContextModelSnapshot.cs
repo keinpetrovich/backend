@@ -775,6 +775,9 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<Guid?>("ExternalId")
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("longtext");
