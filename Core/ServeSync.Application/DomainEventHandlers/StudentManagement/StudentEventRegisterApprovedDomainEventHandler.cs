@@ -54,7 +54,7 @@ public class StudentEventRegisterApprovedDomainEventHandler : IDomainEventHandle
         {
             Subject = "[ServeSync] Thông báo đăng ký sự kiện",
             ToAddress = student.Email,
-            Body = _emailTemplateGenerator.GetApproveEventRegister(student.FullName, @event.Name, role.Name, @event.StartAt, @event.Address.FullAddress)
+            Body = _emailTemplateGenerator.GetApproveEventRegistration(student.FullName, @event.Name, role.Name, @event.StartAt, @event.Address.FullAddress)
         });
         
         _logger.LogInformation("Sent email to {Email} about approved event register {EventId}", student.Email, @event.Id);
