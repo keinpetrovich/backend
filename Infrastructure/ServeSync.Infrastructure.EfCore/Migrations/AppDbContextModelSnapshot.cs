@@ -377,6 +377,9 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Property<DateTime>("EndAt")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<Guid?>("EventId")
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -391,6 +394,9 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.Property<DateTime>("StartAt")
                         .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<int>("Type")
                         .HasColumnType("int");
@@ -1219,7 +1225,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.StudentEventRegister", b =>
                 {
                     b.HasOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", "EventRole")
-                        .WithMany()
+                        .WithMany("StudentEventRegisters")
                         .HasForeignKey("EventRoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1270,6 +1276,11 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Navigation("RegistrationInfos");
 
                     b.Navigation("Roles");
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", b =>
+                {
+                    b.Navigation("StudentEventRegisters");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationInEvent", b =>
