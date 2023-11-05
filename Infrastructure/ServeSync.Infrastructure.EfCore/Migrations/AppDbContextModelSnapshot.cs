@@ -326,6 +326,9 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Property<Guid>("EventCategoryId")
                         .HasColumnType("char(36)");
 
+                    b.Property<double>("Index")
+                        .HasColumnType("double");
+
                     b.Property<double>("MaxScore")
                         .HasColumnType("double");
 
@@ -349,9 +352,15 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("char(36)");
 
+                    b.Property<double>("Index")
+                        .HasColumnType("double");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
