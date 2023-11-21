@@ -794,6 +794,25 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.ToTable("RolePermission");
                 });
 
+            modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.TenantAggregate.Entities.Tenant", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("AvatarUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tenant");
+                });
+
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -901,6 +920,32 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsUnique();
 
                     b.ToTable("RefreshToken");
+                });
+
+            modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.UserInTenant", b =>
+                {
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("AvatarUrl")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsOwner")
+                        .HasColumnType("tinyint(1)");
+
+                    b.HasKey("TenantId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserInTenant");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1039,7 +1084,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsRequired();
 
                     b.HasOne("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", "Organization")
-                        .WithMany()
+                        .WithMany("OrganizationInEvents")
                         .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1303,6 +1348,25 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.UserInTenant", b =>
+                {
+                    b.HasOne("ServeSync.Infrastructure.Identity.Models.TenantAggregate.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUser", "User")
+                        .WithMany("Tenants")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tenant");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", b =>
                 {
                     b.Navigation("AttendanceInfos");
@@ -1332,6 +1396,8 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", b =>
                 {
                     b.Navigation("Contacts");
+
+                    b.Navigation("OrganizationInEvents");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.Student", b =>
@@ -1352,6 +1418,8 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUser", b =>
                 {
                     b.Navigation("RefreshToken");
+
+                    b.Navigation("Tenants");
                 });
 #pragma warning restore 612, 618
         }
