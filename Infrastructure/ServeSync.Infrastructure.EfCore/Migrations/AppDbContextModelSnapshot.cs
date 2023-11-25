@@ -155,6 +155,9 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<Guid?>("TenantId")
+                        .HasColumnType("char(36)");
+
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
@@ -165,7 +168,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("RepresentativeOrganizationId")
                         .IsUnique();
 
-                    b.ToTable("Event", (string)null);
+                    b.ToTable("Event");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventAttendanceInfo", b =>
@@ -194,7 +197,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.ToTable("EventAttendanceInfo", (string)null);
+                    b.ToTable("EventAttendanceInfo");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRegistrationInfo", b =>
@@ -216,7 +219,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.ToTable("EventRegistrationInfo", (string)null);
+                    b.ToTable("EventRegistrationInfo");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.EventRole", b =>
@@ -249,7 +252,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("EventId");
 
-                    b.ToTable("EventRole", (string)null);
+                    b.ToTable("EventRole");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationInEvent", b =>
@@ -274,7 +277,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("OrganizationId");
 
-                    b.ToTable("OrganizationInEvent", (string)null);
+                    b.ToTable("OrganizationInEvent");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.OrganizationRepInEvent", b =>
@@ -299,7 +302,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("OrganizationRepId");
 
-                    b.ToTable("OrganizationRepInEvent", (string)null);
+                    b.ToTable("OrganizationRepInEvent");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventActivity", b =>
@@ -328,7 +331,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("EventCategoryId");
 
-                    b.ToTable("EventActivity", (string)null);
+                    b.ToTable("EventActivity");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventCategory", b =>
@@ -349,7 +352,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EventCategory", (string)null);
+                    b.ToTable("EventCategory");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.Entities.EventCollaborationRequest", b =>
@@ -411,7 +414,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("ActivityId");
 
-                    b.ToTable("EventCollaborationRequest", (string)null);
+                    b.ToTable("EventCollaborationRequest");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganization", b =>
@@ -465,7 +468,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EventOrganization", (string)null);
+                    b.ToTable("EventOrganization");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.EventOrganizationContact", b =>
@@ -515,7 +518,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("EventOrganizationId");
 
-                    b.ToTable("EventOrganizationContact", (string)null);
+                    b.ToTable("EventOrganizationContact");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventOrganizationAggregate.Entities.OrganizationInvitation", b =>
@@ -536,7 +539,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OrganizationInvitation", (string)null);
+                    b.ToTable("OrganizationInvitation");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.EducationProgramAggregate.Entities.EducationProgram", b =>
@@ -557,7 +560,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("EducationProgram", (string)null);
+                    b.ToTable("EducationProgram");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.FacultyAggregate.Entities.Faculty", b =>
@@ -575,7 +578,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Faculty", (string)null);
+                    b.ToTable("Faculty");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.HomeRoomAggregate.Entities.HomeRoom", b =>
@@ -598,7 +601,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("HomeRoom", (string)null);
+                    b.ToTable("HomeRoom");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.Student", b =>
@@ -676,7 +679,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("HomeRoomId");
 
-                    b.ToTable("Student", (string)null);
+                    b.ToTable("Student");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.StudentEventAttendance", b =>
@@ -701,7 +704,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("StudentEventRegisterId")
                         .IsUnique();
 
-                    b.ToTable("StudentEventAttendance", (string)null);
+                    b.ToTable("StudentEventAttendance");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.StudentEventRegister", b =>
@@ -743,7 +746,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("StudentEventRegister", (string)null);
+                    b.ToTable("StudentEventRegister");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.PermissionAggregate.Entities.ApplicationPermission", b =>
@@ -765,7 +768,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("ApplicationPermission", (string)null);
+                    b.ToTable("ApplicationPermission");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.RoleAggregate.Entities.ApplicationRole", b =>
@@ -806,7 +809,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("PermissionId");
 
-                    b.ToTable("RolePermission", (string)null);
+                    b.ToTable("RolePermission");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.TenantAggregate.Entities.Tenant", b =>
@@ -825,7 +828,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tenant", (string)null);
+                    b.ToTable("Tenant");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUser", b =>
@@ -914,12 +917,11 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Property<Guid>("TenantId")
                         .HasColumnType("char(36)");
 
-                    b.Property<string>("ApplicationUserId")
-                        .HasColumnType("varchar(255)");
-
                     b.HasKey("UserId", "RoleId", "TenantId");
 
                     b.HasIndex("RoleId");
+
+                    b.HasIndex("TenantId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
                 });
@@ -955,7 +957,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("Value")
                         .IsUnique();
 
-                    b.ToTable("RefreshToken", (string)null);
+                    b.ToTable("RefreshToken");
                 });
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.UserInTenant", b =>
@@ -981,7 +983,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserInTenant", (string)null);
+                    b.ToTable("UserInTenant");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1032,7 +1034,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .WithOne()
                         .HasForeignKey("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", "RepresentativeOrganizationId");
 
-                    b.OwnsOne("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event.Address#ServeSync.Domain.EventManagement.SharedKernel.ValueObjects.EventAddress", "Address", b1 =>
+                    b.OwnsOne("ServeSync.Domain.EventManagement.SharedKernel.ValueObjects.EventAddress", "Address", b1 =>
                         {
                             b1.Property<Guid>("EventId")
                                 .HasColumnType("char(36)");
@@ -1049,7 +1051,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                             b1.HasKey("EventId");
 
-                            b1.ToTable("Event", (string)null);
+                            b1.ToTable("Event");
 
                             b1.WithOwner()
                                 .HasForeignKey("EventId");
@@ -1153,7 +1155,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.Entities.EventCollaborationRequest.Address#ServeSync.Domain.EventManagement.SharedKernel.ValueObjects.EventAddress", "Address", b1 =>
+                    b.OwnsOne("ServeSync.Domain.EventManagement.SharedKernel.ValueObjects.EventAddress", "Address", b1 =>
                         {
                             b1.Property<Guid>("EventCollaborationRequestId")
                                 .HasColumnType("char(36)");
@@ -1170,48 +1172,13 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                             b1.HasKey("EventCollaborationRequestId");
 
-                            b1.ToTable("EventCollaborationRequest", (string)null);
+                            b1.ToTable("EventCollaborationRequest");
 
                             b1.WithOwner()
                                 .HasForeignKey("EventCollaborationRequestId");
                         });
 
-                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.Entities.EventCollaborationRequest.Organization#ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.ValueObjects.EventOrganizationInfo", "Organization", b1 =>
-                        {
-                            b1.Property<Guid>("EventCollaborationRequestId")
-                                .HasColumnType("char(36)");
-
-                            b1.Property<string>("Address")
-                                .HasColumnType("longtext");
-
-                            b1.Property<string>("Description")
-                                .HasColumnType("longtext");
-
-                            b1.Property<string>("Email")
-                                .IsRequired()
-                                .HasColumnType("longtext");
-
-                            b1.Property<string>("ImageUrl")
-                                .IsRequired()
-                                .HasColumnType("longtext");
-
-                            b1.Property<string>("Name")
-                                .IsRequired()
-                                .HasColumnType("longtext");
-
-                            b1.Property<string>("PhoneNumber")
-                                .IsRequired()
-                                .HasColumnType("longtext");
-
-                            b1.HasKey("EventCollaborationRequestId");
-
-                            b1.ToTable("EventCollaborationRequest", (string)null);
-
-                            b1.WithOwner()
-                                .HasForeignKey("EventCollaborationRequestId");
-                        });
-
-                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.Entities.EventCollaborationRequest.OrganizationContact#ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.ValueObjects.EventOrganizationContactInfo", "OrganizationContact", b1 =>
+                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.ValueObjects.EventOrganizationContactInfo", "OrganizationContact", b1 =>
                         {
                             b1.Property<Guid>("EventCollaborationRequestId")
                                 .HasColumnType("char(36)");
@@ -1246,7 +1213,42 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                             b1.HasKey("EventCollaborationRequestId");
 
-                            b1.ToTable("EventCollaborationRequest", (string)null);
+                            b1.ToTable("EventCollaborationRequest");
+
+                            b1.WithOwner()
+                                .HasForeignKey("EventCollaborationRequestId");
+                        });
+
+                    b.OwnsOne("ServeSync.Domain.EventManagement.EventCollaborationRequestAggregate.ValueObjects.EventOrganizationInfo", "Organization", b1 =>
+                        {
+                            b1.Property<Guid>("EventCollaborationRequestId")
+                                .HasColumnType("char(36)");
+
+                            b1.Property<string>("Address")
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Description")
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Email")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("ImageUrl")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("Name")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.Property<string>("PhoneNumber")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.HasKey("EventCollaborationRequestId");
+
+                            b1.ToTable("EventCollaborationRequest");
 
                             b1.WithOwner()
                                 .HasForeignKey("EventCollaborationRequestId");
@@ -1360,11 +1362,7 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
             modelBuilder.Entity("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUserInRole", b =>
                 {
-                    b.HasOne("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUser", null)
-                        .WithMany("Roles")
-                        .HasForeignKey("ApplicationUserId");
-
-                    b.HasOne("ServeSync.Infrastructure.Identity.Models.RoleAggregate.Entities.ApplicationRole", null)
+                    b.HasOne("ServeSync.Infrastructure.Identity.Models.RoleAggregate.Entities.ApplicationRole", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1377,10 +1375,12 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .IsRequired();
 
                     b.HasOne("ServeSync.Infrastructure.Identity.Models.UserAggregate.Entities.ApplicationUser", null)
-                        .WithMany()
+                        .WithMany("Roles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Role");
 
                     b.Navigation("Tenant");
                 });
