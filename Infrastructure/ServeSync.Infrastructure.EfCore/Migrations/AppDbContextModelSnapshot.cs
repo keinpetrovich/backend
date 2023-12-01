@@ -610,7 +610,8 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("char(36)");
 
-                    b.Property<DateTime>("AttendanceAt")
+                    b.Property<DateTime?>("AttendanceAt")
+                        .IsRequired()
                         .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("Created")
@@ -637,6 +638,9 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
 
                     b.Property<int>("ProofType")
                         .HasColumnType("int");
+
+                    b.Property<string>("RejectReason")
+                        .HasColumnType("longtext");
 
                     b.Property<Guid>("StudentId")
                         .HasColumnType("char(36)");
