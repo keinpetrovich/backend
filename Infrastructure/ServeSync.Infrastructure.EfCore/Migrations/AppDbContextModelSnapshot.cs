@@ -611,7 +611,6 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                         .HasColumnType("char(36)");
 
                     b.Property<DateTime?>("AttendanceAt")
-                        .IsRequired()
                         .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("Created")
@@ -1088,6 +1087,35 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.HasIndex("EventRoleId");
 
                     b.ToTable("InternalProof", (string)null);
+                });
+
+            modelBuilder.Entity("ServeSync.Domain.StudentManagement.ProofAggregate.Entities.SpecialProof", b =>
+                {
+                    b.HasBaseType("ServeSync.Domain.StudentManagement.ProofAggregate.Entities.Proof");
+
+                    b.Property<Guid>("ActivityId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("EndAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<double>("Score")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("StartAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasIndex("ActivityId");
+
+                    b.ToTable("SpecialProof", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1576,6 +1604,25 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Navigation("Proof");
                 });
 
+            modelBuilder.Entity("ServeSync.Domain.StudentManagement.ProofAggregate.Entities.SpecialProof", b =>
+                {
+                    b.HasOne("ServeSync.Domain.EventManagement.EventCategoryAggregate.Entities.EventActivity", "Activity")
+                        .WithMany()
+                        .HasForeignKey("ActivityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ServeSync.Domain.StudentManagement.ProofAggregate.Entities.Proof", "Proof")
+                        .WithOne("SpecialProof")
+                        .HasForeignKey("ServeSync.Domain.StudentManagement.ProofAggregate.Entities.SpecialProof", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Activity");
+
+                    b.Navigation("Proof");
+                });
+
             modelBuilder.Entity("ServeSync.Domain.EventManagement.EventAggregate.Entities.Event", b =>
                 {
                     b.Navigation("AttendanceInfos");
@@ -1614,6 +1661,8 @@ namespace ServeSync.Infrastructure.EfCore.Migrations
                     b.Navigation("ExternalProof");
 
                     b.Navigation("InternalProof");
+
+                    b.Navigation("SpecialProof");
                 });
 
             modelBuilder.Entity("ServeSync.Domain.StudentManagement.StudentAggregate.Entities.Student", b =>
